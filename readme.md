@@ -1,8 +1,5 @@
-# Analisador de Textos e Frequência de Palavras (Parte 1)
-
-Aplicação desenvolvida para a disciplina de **Aspectos de Linguagens de Programação (BCC6002)** da Universidade Tecnológica Federal do Paraná (UTFPR — Campus Campo Mourão), semestre 2026/2, sob orientação do Prof. Dr. Rodrigo Hübner.
-
----
+# Trabalho Final
+Aplicações desenvolvida para a disciplina de **Aspectos de Linguagens de Programação (BCC6002)** da Universidade Tecnológica Federal do Paraná (UTFPR).
 
 ## Integrantes
 
@@ -11,20 +8,21 @@ Aplicação desenvolvida para a disciplina de **Aspectos de Linguagens de Progra
 
 ---
 
-## Linguagem e Ferramentas Utilizadas
+## Analisador de Textos e Frequência de Palavras (Parte 1)
+### Linguagem e Ferramentas Utilizadas
 
 - **Linguagem:** Rust
 - **Bibliotecas:**
   - [`clap`](https://crates.io/crates/clap): interpretação de argumentos de linha de comando (CLI).
   - [`anyhow`](https://crates.io/crates/anyhow): tratamento de erros.
 
-### Justificativa da escolha da linguagem
+#### Justificativa da escolha da linguagem
 
 Rust foi escolhido por unir forte segurança de memória e tipagem estática com suporte nativo de primeira classe a conceitos de programação funcional. Por padrão, todas as variáveis em Rust são **imutáveis**, o que incentiva a escrita de funções puras e evita efeitos colaterais indesejados. Além disso, a biblioteca padrão oferece iteradores com **avaliação preguiçosa (*lazy evaluation*)** e combinadores funcionais (`map`, `filter`, `fold`, `take`, etc.) com abstração de custo zero (*zero-cost abstractions*), permitindo construir pipelines de transformação de dados legíveis, expressivos e eficientes.
 
 ---
 
-## Funcionalidades Implementadas
+### Funcionalidades Implementadas
 
 1. **Leitura de texto:** aceita texto diretamente pela linha de comando (entre aspas) ou a partir de um arquivo de texto (`-c` / `--content-file`).
 2. **Normalização e limpeza:** converte todo o texto para minúsculas e remove pontuação e espaços em branco usando o método `is_alphanumeric()`.
@@ -37,19 +35,19 @@ Rust foi escolhido por unir forte segurança de memória e tipagem estática com
 
 ---
 
-## Instalação e Execução
+### Instalação e Execução
 
-### Pré-requisitos
+#### Pré-requisitos
 
 - [Rust e Cargo](https://www.rust-lang.org/tools/install) instalados na máquina.
 
-### Compilação
+#### Compilação
 
 ```bash
 cargo build --release
 ```
 
-### Execução
+#### Execução
 
 Você pode passar o texto diretamente ou apontar para um arquivo:
 
@@ -72,11 +70,11 @@ cargo run -- --help
 
 ---
 
-## Conceitos de Programação Funcional Aplicados
+### Conceitos de Programação Funcional Aplicados
 
 Abaixo estão os conceitos de programação funcional utilizados na implementação, sua contribuição para a solução e os respectivos trechos de código.
 
-### 1. Map
+#### 1. Map
 Aplica uma transformação a cada elemento de uma coleção ou tipo opcional (`Option`), produzindo novos valores sem alterar os dados originais.
 - **Contribuição:** normalização das stopwords e projeção de estruturas `(palavra, frequência)` para o ranking final, além de transformar caminhos de arquivos opcionais em dados carregados.
 - **Onde aparece:**
@@ -97,7 +95,7 @@ Aplica uma transformação a cada elemento de uma coleção ou tipo opcional (`O
     args.stopwords_file.as_deref().map(read_stopwords)
     ```
 
-### 2. Filter
+#### 2. Filter
 Seleciona apenas os elementos que satisfazem um predicado lógico.
 - **Contribuição:** elimina tokens vazios gerados pela separação de pontuação/espaços e descarta as stopwords antes da contabilização.
 - **Onde aparece:**
@@ -114,7 +112,7 @@ Seleciona apenas os elementos que satisfazem um predicado lógico.
     .filter(|stopword| !stopword.is_empty())
     ```
 
-### 3. Fold (Reduce)
+#### 3. Fold (Reduce)
 Reduz uma coleção de elementos a um único valor acumulado, aplicando uma função acumuladora passo a passo.
 - **Contribuição:** substitui laços imperativos explícitos na construção do mapa de frequências (`HashMap`), acumulando a contagem de cada palavra a partir da lista filtrada.
 - **Onde aparece:**
@@ -129,7 +127,7 @@ Reduz uma coleção de elementos a um único valor acumulado, aplicando uma fun�
         });
     ```
 
-### 4. Funções Anônimas (Closures / Lambdas) e Funções de Ordem Superior
+#### 4. Funções Anônimas (Closures / Lambdas) e Funções de Ordem Superior
 Funções definidas inline sem nome explícito, passadas como argumento para funções de ordem superior (`split`, `filter`, `map`, `fold`, `sort_by`, `or_else`, `ok_or_else`).
 - **Contribuição:** permitem parametrizar critérios de filtragem, transformação e ordenação (como desempate alfabético na ordenação por frequência) de maneira concisa e localizada.
 - **Onde aparece:**
@@ -147,7 +145,7 @@ Funções definidas inline sem nome explícito, passadas como argumento para fun
     })
     ```
 
-### 5. Composição de Funções
+#### 5. Composição de Funções
 Encadeamento de operações menores e especializadas em um fluxo contínuo de transformações, no qual a saída de uma etapa alimenta diretamente a entrada da próxima.
 - **Contribuição:** torna o pipeline de análise de texto declarativo e fácil de manter, separando claramente contagem, cálculo de frequência e ordenação.
 - **Onde aparece:**
@@ -157,14 +155,14 @@ Encadeamento de operações menores e especializadas em um fluxo contínuo de tr
     ```
   - `src/main.rs` — funções `get_stopwords` e `get_content` (encadeamento monádico de `Option`/`Result` com `map`, `or_else`, `transpose`, `ok_or_else`).
 
-### 6. Imutabilidade e Funções Puras
+#### 6. Imutabilidade e Funções Puras
 Priorização de dados imutáveis e funções determinísticas sem efeitos colaterais (cujo retorno depende exclusivamente dos argumentos recebidos), isolando operações de entrada/saída (I/O) na borda da aplicação (`main.rs` e `stopwords.rs`).
 - **Contribuição:** facilita testes, raciocínio sobre o código e evita bugs causados por estado global compartilhado.
 - **Onde aparece:**
   - `src/statistics.rs` — `calculate_statistics` e `calculate_relative_frequency` são funções puras: não realizam I/O nem alteram estado externo, retornando sempre o mesmo resultado para as mesmas entradas.
   - As structs intermediárias (`WordsCount`, `WordsCountAndFrequency`) consomem o estado anterior por valor (`self`) para produzir o próximo estágio imutável (`TextStatistics`).
 
-### 7. Avaliação Preguiçosa (*Lazy Evaluation*)
+#### 7. Avaliação Preguiçosa (*Lazy Evaluation*)
 Em Rust, os iteradores e seus adaptadores (`split`, `lines`, `chars`, `map`, `filter`, `take`) são **preguiçosos**: nenhuma operação é executada até que um consumidor (como `collect()` ou `fold()`) solicite os elementos.
 - **Contribuição:** evita a alocação de coleções intermediárias a cada passo do pipeline e processa apenas o necessário — por exemplo, ao gerar o preview do texto com `.chars().take(15)` ou ao limitar a exibição do ranking com `.iter().take(count)`.
 - **Onde aparece:**
@@ -182,9 +180,9 @@ Em Rust, os iteradores e seus adaptadores (`split`, `lines`, `chars`, `map`, `fi
 
 ---
 
-## Exemplos de Execução
+### Exemplos de Execução
 
-### Exemplo 1 — Texto direto (exemplo do enunciado, sem stopwords)
+#### Exemplo 1 — Texto direto (exemplo do enunciado, sem stopwords)
 
 **Comando:**
 ```bash
@@ -244,7 +242,7 @@ funcional                                      | 1                    | 0.076923
 
 ---
 
-## Estrutura do Projeto
+### Estrutura do Projeto
 
 ```text
 .
