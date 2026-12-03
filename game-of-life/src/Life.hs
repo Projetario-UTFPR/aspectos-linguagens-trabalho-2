@@ -1,12 +1,14 @@
 module Life
-  ( Cell (..)
-  , Grid
-  , defaultGrid
-  , setAlive
-  , step
-  , liveCount
-  , render
-  ) where
+  ( Cell (..),
+    Grid,
+    defaultGrid,
+    emptyGrid,
+    toggleCell,
+    step,
+    liveCount,
+    render,
+  )
+where
 
 -- | Estado de uma celula.
 data Cell = Dead | Alive
@@ -14,15 +16,17 @@ data Cell = Dead | Alive
 
 -- | Grade retangular imutavel.
 data Grid = Grid
-  { gridRows :: Int
-  , gridCols :: Int
-  , gridCells :: [[Cell]]
+  { gridRows :: Int,
+    gridCols :: Int,
+    gridCells :: [[Cell]]
   }
 
 -- | Blinker 5x5: tres celulas vivas na coluna central.
 defaultGrid :: Grid
 defaultGrid =
-  Grid 5 5
+  Grid
+    5
+    5
     [ [ if col == 2 && row >= 1 && row <= 3 then Alive else Dead
       | col <- [0 :: Int .. 4]
       ]
@@ -45,9 +49,9 @@ countWhere predicate =
 neighborOffsets :: [(Int, Int)]
 neighborOffsets =
   [ (rowOffset, colOffset)
-  | rowOffset <- [-1, 0, 1]
-  , colOffset <- [-1, 0, 1]
-  , (rowOffset, colOffset) /= (0, 0)
+  | rowOffset <- [-1, 0, 1],
+    colOffset <- [-1, 0, 1],
+    (rowOffset, colOffset) /= (0, 0)
   ]
 
 -- | Quantidade de vizinhas vivas (fronteira fechada).
@@ -84,20 +88,28 @@ step grid =
 liveCount :: Grid -> Int
 liveCount = length . filter (== Alive) . concat . gridCells
 
--- | Torna viva a celula de uma coordenada, sem alterar as demais.
+-- | Grade 5x5 totalmente morta.
+emptyGrid :: Grid
+emptyGrid =
+  Grid 5 5 (replicate 5 (replicate 5 Dead))
+
+-- | Alterna o estado de uma celula (Alive <-> Dead) sem alterar as demais.
 -- Coordenadas fora da grade sao ignoradas.
-setAlive :: Int -> Int -> Grid -> Grid
-setAlive row col grid
+toggleCell :: Int -> Int -> Grid -> Grid
+toggleCell row col grid
   | row < 0 || row >= gridRows grid || col < 0 || col >= gridCols grid = grid
   | otherwise =
       grid
         { gridCells =
-            [ [ if r == row && c == col then Alive else cell
+            [ [ if r == row && c == col then flipCell cell else cell
               | (c, cell) <- zip [0 ..] cells
               ]
             | (r, cells) <- zip [0 ..] (gridCells grid)
             ]
         }
+  where
+    flipCell Alive = Dead
+    flipCell Dead = Alive
 
 -- | Renderiza a grade com indices de linha e coluna.
 render :: Grid -> String
