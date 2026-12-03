@@ -1,0 +1,11 @@
+cabal-version: 3.0
+name: game-of-life
+version: 0.1.0.0
+license: MIT
+
+executable game-of-life
+    main-is: Main.hs
+    other-modules: Life
+    hs-source-dirs: src
+    build-depends: base
+    default-language: Haskell2010

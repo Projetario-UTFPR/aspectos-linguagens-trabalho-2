@@ -1,3 +1,8 @@
 **/target/*
 ./**/DS_Store
 stopwords.txt
+dist-newstyle/
+.ghc.environment.*
+*.hi
+*.o
+*.exe
