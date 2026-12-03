@@ -1,17 +1,20 @@
-# Trabalho Final
-Aplicações desenvolvida para a disciplina de **Aspectos de Linguagens de Programação (BCC6002)** da Universidade Tecnológica Federal do Paraná (UTFPR).
+# Trabalho Final — Programação Funcional
+
+Aplicações desenvolvidas para a disciplina de **Aspectos de Linguagens de Programação (BCC6002)** da Universidade Tecnológica Federal do Paraná (UTFPR — Campus Campo Mourão), semestre 2026/2, sob orientação do Prof. Dr. Rodrigo Hübner.
 
 ## Integrantes
 
-- [Kaio Felipe C. Amorim] — RA: [2650436]
-- [João Gabriel Wolf] — RA: [2650428]
+- **Kaio Felipe C. Amorim** - RA: 2650436
+- **João Gabriel Wolf** - RA: 2650428
 
 ---
 
-## Analisador de Textos e Frequência de Palavras (Parte 1)
+## Parte 1 - Analisador de Textos e Frequência de Palavras
+
 ### Linguagem e Ferramentas Utilizadas
 
 - **Linguagem:** Rust
+- **Gerenciador de pacotes e build:** Cargo
 - **Bibliotecas:**
   - [`clap`](https://crates.io/crates/clap): interpretação de argumentos de linha de comando (CLI).
   - [`anyhow`](https://crates.io/crates/anyhow): tratamento de erros.
@@ -220,7 +223,7 @@ reutilizadas                                   | 1                    | 0.076923
 utiliza                                        | 1                    | 0.07692308          
 ```
 
-### Exemplo 2 — Com limite de ranking (`-r 3`) e ordenação alfabética (`-o alphabetical-order`)
+#### Exemplo 2 — Com limite de ranking (`-r 3`) e ordenação alfabética (`-o alphabetical-order`)
 
 **Comando:**
 ```bash
@@ -242,55 +245,54 @@ funcional                                      | 1                    | 0.076923
 
 ---
 
-### Estrutura do Projeto
+### Estrutura do Projeto (Parte 1)
 
 ```text
 .
 ├── Cargo.toml
 ├── README.md
-└── src
+└── src/
     ├── args.rs        # Definição dos argumentos de CLI (clap)
     ├── main.rs        # Entrada da aplicação, leitura de entrada e formatação das tabelas
     ├── statistics.rs  # Lógica pura de tokenização, contagem, frequência e ordenação
     └── stopwords.rs   # Leitura e normalização do arquivo de stopwords
 ```
 
-# Jogo da Vida de Conway (Parte 2)
-## Linguagem e Ferramentas Utilizadas
+---
+
+## Parte 2 - Jogo da Vida de Conway
+
+### Linguagem e Ferramentas Utilizadas
 
 - **Linguagem:** Haskell
 - **Compilador:** [GHC](https://www.haskell.org/ghc/) 9.x
 - **Gerenciador de pacotes:** [Cabal](https://www.haskell.org/cabal/) 3.x
 
-### Justificativa da escolha da linguagem
+#### Justificativa da escolha da linguagem
 
-Haskell foi escolhido por ser uma linguagem funcional pura, com tipagem estática
-forte e avaliação preguiçosa por padrão. O estado do jogo é representado por
-estruturas imutáveis, e a evolução de uma geração é uma função pura que recebe a
-grade anterior e devolve uma grade nova. Isso torna as
-regras do Jogo da Vida especialmente diretas de expressar em Haskell.
+Haskell foi escolhido por ser uma linguagem funcional pura, com tipagem estática forte e avaliação preguiçosa por padrão. O estado do jogo é representado por estruturas imutáveis, e a evolução de uma geração é uma função pura que recebe a grade anterior e devolve uma grade nova. Isso torna as regras do Jogo da Vida especialmente diretas de expressar em Haskell, garantindo que todas as células sejam atualizadas simultaneamente sem efeitos colaterais.
 
 ---
 
-## Funcionalidades Implementadas
+### Funcionalidades Implementadas
 
-5. **Regras do Jogo da Vida:** grade bidimensional, na qual cada posição poderá conter uma célula viva ou morta.
-2. **Evolução:** a tecla `s` calcula e exibe a próxima geração, que segue as 4 regras clássicas.
-3. **Adição de vida:** dois dígitos de `0` a `4` informam linha e coluna. Por exemplo, `23` torna viva a célula da linha 2, coluna 3.
-4. **Reinício:** a tecla `r` volta na geração 0.
-5. **Renderização:** a grade é exibida com os índices de linha e coluna, usando `o` para células vivas e `.` para células mortas. o cabeçalho mostra a geração atual e o total de células vivas.
-6. **Validação de entrada:** coordenadas fora de `0` a `4` são ignoradas, e coordenadas inválidas não alteram a grade.
+1. **Configuração inicial (células vivas e mortas):** inicia com o padrão clássico *Blinker* 5×5, permite alternar o estado de qualquer célula (`Alive` ↔ `Dead`) digitando linha e coluna (`0` a `4`), limpar toda a grade (`x`) ou restaurar o *Blinker* (`r`).
+2. **Evolução das gerações:** aplica as quatro regras clássicas de Conway (sobrevivência, morte por isolamento, morte por superpopulação e reprodução), calculando a próxima geração exclusivamente a partir da anterior.
+3. **Visualização:** exibe a grade com índices de linha e coluna, usando `o` para células vivas e `.` para células mortas, além de cabeçalho com a geração atual, total de vivas e tempo de pausa configurado.
+4. **Execução controlada:** a tecla `s` avança uma geração por vez.
+5. **Execução contínua com pausa configurável:** a tecla `c` inicia a evolução automática contínua; a tecla `p` permite configurar o intervalo de pausa entre gerações (em milissegundos, padrão `500ms`). Pressionar qualquer tecla pausa a execução contínua na geração atual.
+6. **Encerramento limpo:** a tecla `q` encerra a aplicação exibindo a geração final e a grade correspondente.
 
 ---
 
-## Instalação e Execução
+### Instalação e Execução
 
-### Pré-requisitos
+#### Pré-requisitos
 
 - [GHC](https://www.haskell.org/ghc/) 9.x instalado.
 - [Cabal](https://www.haskell.org/cabal/) 3.x instalado.
 
-### Compilação
+#### Compilação
 
 Na pasta `game-of-life`:
 
@@ -298,174 +300,112 @@ Na pasta `game-of-life`:
 cabal build
 ```
 
-### Execução
+#### Execução
 
 ```bash
 cabal run game-of-life
 ```
 
-### Comandos
+#### Comandos
 
 | Tecla | Ação |
 | --- | --- |
-| `s` | Avança uma geração |
-| `0` a `4` (dois dígitos) | Adiciona vida na linha e coluna (ex.: `23`) |
-| `r` | Reinicia na geração 0 |
+| `s` | Avança uma geração (execução controlada) |
+| `c` | Inicia a execução contínua (qualquer tecla pausa) |
+| `p` | Configura o tempo de pausa entre gerações (em ms) |
+| `0` a `4` (dois dígitos) | Alterna o estado da célula na linha e coluna informadas (ex.: `23`) |
+| `x` | Limpa a grade (todas as células mortas) |
+| `r` | Reinicia com o padrão *Blinker* na geração 0 |
+| `q` | Encerra o programa e exibe a geração final |
 
 ---
 
-## Conceitos de Programação Funcional Aplicados
+### Conceitos de Programação Funcional Aplicados
 
-### 1. Funções anônimas (lambda)
-
+#### 1. Funções anônimas (lambda)
 Funções definidas inline, sem nome, passadas como argumento para funções de ordem superior.
-
 - **Contribuição:** permitem definir o acumulador da contagem de vizinhas vivas diretamente no ponto de uso, sem criar uma função auxiliar nomeada.
 - **Onde aparece:**
-  - `src/Life.hs` - `countWhere` (linhas 40-42):
-
+  - `src/Life.hs` — `countWhere`:
     ```haskell
     countWhere :: (a -> Bool) -> [a] -> Int
     countWhere predicate =
       foldr (\value total -> if predicate value then total + 1 else total) 0
     ```
 
-### 2. Funções de ordem superior
-
+#### 2. Funções de ordem superior
 Funções que recebem outras funções como parâmetro ou devolvem funções.
-
-- **Contribuição:** `countWhere` recebe o predicado de contagem, permitindo
-  reutilizar a mesma lógica para qualquer critério. As regras do jogo usam
-  `map`, `filter`, `foldr`, `zipWith` e `fmap` sem escrever laços explícitos.
+- **Contribuição:** `countWhere` recebe o predicado de contagem, permitindo reutilizar a mesma lógica para qualquer critério. As regras e a renderização usam `map`, `filter`, `foldr`, `zipWith` e `fmap` sem laços explícitos.
 - **Onde aparece:**
-  - `src/Life.hs` - `countWhere` recebe `(a -> Bool)` (linhas 40-42).
-  - `src/Life.hs` - `liveNeighbors` passa `(== Alive)` como predicado
-    (linhas 54-60).
-  - `src/Life.hs` - `render` usa `map` e `zipWith` (linhas 103-110).
-  - `src/Main.hs` - `loop` usa `fmap` sobre `IO (Maybe Char)` (linha 26).
+  - `src/Life.hs` — `countWhere`, `liveNeighbors`, `render`.
+  - `src/Main.hs` — `loop` (uso de `fmap` sobre `IO (Maybe Char)`).
 
-### 3. Map
-
+#### 3. Map
 Aplica uma função a todos os elementos de uma coleção, produzindo uma nova coleção sem alterar a original.
-
-- **Contribuição:** converte índices em texto no cabeçalho, transforma cada
-  célula em `o`/`.` na renderização e normaliza o comando digitado para
-  minúsculas.
+- **Contribuição:** converte índices em texto no cabeçalho, transforma cada célula em `o`/`.` na renderização e normaliza o comando digitado para minúsculas.
 - **Onde aparece:**
-  - `src/Life.hs` - `render` (linhas 103-110):
-
+  - `src/Life.hs` — `render`:
     ```haskell
     header = "    " ++ unwords (map show [0 .. gridCols grid - 1])
     renderRow row cells =
       show row ++ " | " ++ unwords (map ((: []) . cellChar) cells)
     ```
-
-  - `src/Main.hs` - `loop` (linha 26):
-
+  - `src/Main.hs` — `loop`:
     ```haskell
     command <- fmap (fmap toLower) getKey
     ```
 
-### 4. Filter
-
+#### 4. Filter
 Seleciona apenas os elementos de uma coleção que satisfazem um predicado.
-
 - **Contribuição:** a contagem de células vivas é feita selecionando apenas as células `Alive`, sem percorrer a grade com um laço imperativo.
 - **Onde aparece:**
-  - `src/Life.hs` - `liveCount` (linhas 84-85):
-
+  - `src/Life.hs` — `liveCount`:
     ```haskell
     liveCount :: Grid -> Int
     liveCount = length . filter (== Alive) . concat . gridCells
     ```
 
-### 5. Fold (foldl/foldr/reduce)
-
+#### 5. Fold (`foldr`)
 Reduz uma coleção a um único resultado por meio de uma função acumuladora.
-
-- **Contribuição:** `countWhere` usa `foldr` para reduzir a lista de células
-  vizinhas a um total inteiro de vizinhas vivas.
+- **Contribuição:** `countWhere` usa `foldr` para reduzir a lista de células vizinhas a um total inteiro de vizinhas vivas.
 - **Onde aparece:**
-  - `src/Life.hs` - `countWhere` (linhas 40-42), usado por `liveNeighbors`
-    (linhas 54-60):
+  - `src/Life.hs` — `countWhere`, usado por `liveNeighbors`.
 
-    ```haskell
-    countWhere predicate =
-      foldr (\value total -> if predicate value then total + 1 else total) 0
-    ```
-
-### 6. Composição de funções
-
-Combina funções menores para construir operações mais complexas, usando o
-operador `.`.
-
-- **Contribuição:** a contagem de vivas e a renderização são expressas como
-  pipelines declarativos, nos quais a saída de uma etapa alimenta a próxima.
-  A leitura do comando também compõe `fmap` duas vezes para normalizar o
-  caractere.
+#### 6. Composição de funções
+Combina funções menores para construir operações mais complexas usando o operador `.`.
+- **Contribuição:** a contagem de vivas e a renderização são expressas como pipelines declarativos, nos quais a saída de uma etapa alimenta a próxima.
 - **Onde aparece:**
-  - `src/Life.hs` - `liveCount` (linhas 84-85):
+  - `src/Life.hs` — `liveCount` (`length . filter (== Alive) . concat . gridCells`) e `render` (`(: []) . cellChar`).
 
-    ```haskell
-    liveCount = length . filter (== Alive) . concat . gridCells
-    ```
-
-  - `src/Life.hs` - `render`, com `((: []) . cellChar)` (linha 108):
-
-    ```haskell
-    renderRow row cells =
-      show row ++ " | " ++ unwords (map ((: []) . cellChar) cells)
-    ```
-
-  - `src/Main.hs` - `loop` (linha 26):
-
-    ```haskell
-    command <- fmap (fmap toLower) getKey
-    ```
-
-### 7. Recursão
-
-Uso de chamadas recursivas para resolver problemas em vez de repetição.
-
-- **Contribuição:** o loop principal não usa `while` nem variáveis mutáveis de
-  controle. Cada comando chama `loop` novamente com a nova geração e a nova
-  grade, passando o estado explicitamente como argumento.
+#### 7. Recursão
+Uso de chamadas recursivas para resolver problemas em vez de estruturas de repetição imperativas (`while`/`for`).
+- **Contribuição:** tanto o loop interativo quanto o modo contínuo e a espera interrompível funcionam por recursão, passando explicitamente o estado (`delayMs`, `generation`, `grid`) a cada chamada.
 - **Onde aparece:**
-  - `src/Main.hs` - `loop` (linhas 23-40):
-
+  - `src/Main.hs` — `loop`, `runContinuous` e `waitWithInterrupt`:
     ```haskell
-    loop :: Int -> Grid -> IO ()
-    loop generation grid = do
-      draw generation grid
-      command <- fmap (fmap toLower) getKey
-      case command of
-        Nothing -> return ()
-        Just '\ETX' -> return ()
-        Just 's' -> loop (generation + 1) (step grid)
-        Just row
-          | isCoord row -> do
-              col <- getKey
-              case col of
-                Just c
-                  | isCoord c ->
-                      loop generation
-                        (setAlive (coordValue row) (coordValue c) grid)
-                _ -> loop generation grid
-        Just 'r' -> loop 0 defaultGrid
-        _ -> loop generation grid
+    runContinuous :: Int -> Int -> Grid -> IO ()
+    runContinuous delayMs generation grid = do
+      draw delayMs generation grid True
+      interrupted <- waitWithInterrupt delayMs
+      if interrupted
+        then do
+          _ <- getKey
+          putStrLn ("\nExecucao continua pausada na geracao " ++ show generation ++ ".")
+          loop delayMs generation grid
+        else runContinuous delayMs (generation + 1) (step grid)
     ```
 
-### 8. Imutabilidade e funções puras
-
+#### 8. Imutabilidade e funções puras
 Priorização de dados imutáveis e funções cujo resultado depende apenas dos argumentos, sem estado compartilhado mutável.
-
-- **Contribuição:** todo o módulo `src/Life.hs` é puro. `step` monta uma grade
-  nova a partir da anterior, garantindo que todas as células sejam atualizadas
-  simultaneamente. `setAlive` devolve uma grade nova e não modifica a recebida.
-  O estado do jogo circula como argumento entre as chamadas de `loop`.
+- **Contribuição:** todo o módulo `src/Life.hs` é puro. `step` constrói uma grade nova a partir da anterior, garantindo atualização simultânea de todas as células. `toggleCell` devolve uma grade nova sem modificar a recebida. O estado circula como parâmetro entre as chamadas recursivas em `Main.hs`, sem `IORef` ou variáveis globais.
 - **Onde aparece:**
-  - `src/Life.hs` - `step` (linhas 72-81):
+  - `src/Life.hs` — `step`, `nextCell`, `toggleCell`, `emptyGrid`.
 
+#### 9. List comprehensions
+Construção de listas a partir de expressões e condições.
+- **Contribuição:** a grade inicial, os deslocamentos da vizinhança de Moore, a próxima geração e a alternância de uma célula são descritos declarativamente por compreensões de lista.
+- **Onde aparece:**
+  - `src/Life.hs` — `defaultGrid`, `neighborOffsets`, `liveNeighbors`, `step` e `toggleCell`:
     ```haskell
     step :: Grid -> Grid
     step grid =
@@ -479,81 +419,11 @@ Priorização de dados imutáveis e funções cujo resultado depende apenas dos 
         }
     ```
 
-  - `src/Life.hs` - `setAlive` (linhas 89-100):
-
-    ```haskell
-    setAlive row col grid
-      | row < 0 || row >= gridRows grid
-          || col < 0 || col >= gridCols grid = grid
-      | otherwise =
-          grid
-            { gridCells =
-                [ [ if r == row && c == col then Alive else cell
-                  | (c, cell) <- zip [0 ..] cells
-                  ]
-                | (r, cells) <- zip [0 ..] (gridCells grid)
-                ]
-            }
-    ```
-
-  - `src/Main.hs` - `loop` passa `generation` e `grid` como parâmetros
-    (linhas 23-40), sem `IORef` ou estado global.
-
-### 9. List comprehensions
-
-Construção de listas a partir de expressões e condições.
-
-- **Contribuição:** a grade inicial, os deslocamentos da vizinhança, a próxima
-  geração e a atualização de uma célula são descritos declarativamente por
-  compreensões de lista, sem laços manuais.
-- **Onde aparece:**
-  - `src/Life.hs` - `defaultGrid` (linhas 23-30):
-
-    ```haskell
-    defaultGrid =
-      Grid 5 5
-        [ [ if col == 2 && row >= 1 && row <= 3 then Alive else Dead
-          | col <- [0 :: Int .. 4]
-          ]
-        | row <- [0 :: Int .. 4]
-        ]
-    ```
-
-  - `src/Life.hs` - `neighborOffsets` (linhas 45-51):
-
-    ```haskell
-    neighborOffsets =
-      [ (rowOffset, colOffset)
-      | rowOffset <- [-1, 0, 1]
-      , colOffset <- [-1, 0, 1]
-      , (rowOffset, colOffset) /= (0, 0)
-      ]
-    ```
-
-  - `src/Life.hs` - `liveNeighbors` (linhas 54-60):
-
-    ```haskell
-    liveNeighbors grid row col =
-      countWhere
-        (== Alive)
-        [ cellAt grid (row + rowOffset) (col + colOffset)
-        | (rowOffset, colOffset) <- neighborOffsets
-        ]
-    ```
-
-  - `src/Life.hs` - `step` (linhas 72-81) e `setAlive` (linhas 89-100).
-
-### 10. Avaliação preguiçosa (lazy evaluation)
-
+#### 10. Avaliação preguiçosa (*lazy evaluation*)
 Valores só são calculados quando realmente necessários.
-
-- **Contribuição:** `render` combina uma lista infinita de índices
-  (`[0 :: Int ..]`) com as linhas da grade usando `zipWith`. Como a lista de
-  linhas é finita, apenas os índices necessários são avaliados. O mesmo estilo
-  aparece nas faixas `[0 .. gridCols grid - 1]` e `[0 .. gridRows grid - 1]`.
+- **Contribuição:** `render` e `toggleCell` combinam listas infinitas de índices (`[0 :: Int ..]`) com as linhas/colunas da grade usando `zipWith` e `zip`. Como a grade é finita, apenas os índices necessários são avaliados.
 - **Onde aparece:**
-  - `src/Life.hs` - `render` (linhas 103-110):
-
+  - `src/Life.hs` — `render` e `toggleCell`:
     ```haskell
     render grid =
       unlines (header : zipWith renderRow [0 :: Int ..] (gridCells grid))
@@ -561,24 +431,22 @@ Valores só são calculados quando realmente necessários.
 
 ---
 
-## Exemplos de Execução
+### Exemplos de Execução
 
-### Exemplo 1 - Estado inicial e avanço de uma geração
+#### Exemplo 1 — Estado inicial (*Blinker*) e avanço de uma geração (`s`)
 
 **Comando:**
-
 ```bash
 cabal run game-of-life
 ```
 
-**Estado inicial (trecho):**
-
+**Estado inicial:**
 ```text
 ============================================================
                   JOGO DA VIDA DE CONWAY
 ============================================================
 
-Geracao: 0    Vivas: 3
+Geracao: 0    Vivas: 3    Pausa: 500ms
 
     0 1 2 3 4
 0 | . . . . .
@@ -587,13 +455,13 @@ Geracao: 0    Vivas: 3
 3 | . . o . .
 4 | . . . . .
 
-[s] avancar  [0-4][0-4] adicionar vida  [r] reiniciar  [Ctrl+C] sair
+[s] avancar 1 geracao   [c] modo continuo   [p] configurar pausa
+[0-4][0-4] alternar celula   [x] limpar   [r] blinker   [q] sair
 ```
 
-**Após digitar `s` (trecho):**
-
+**Após digitar `s`:**
 ```text
-Geracao: 1    Vivas: 3
+Geracao: 1    Vivas: 3    Pausa: 500ms
 
     0 1 2 3 4
 0 | . . . . .
@@ -603,14 +471,13 @@ Geracao: 1    Vivas: 3
 4 | . . . . .
 ```
 
-### Exemplo 2 - Adicionar vida em uma coordenada
+#### Exemplo 2 — Alternar célula em uma coordenada (`23`)
 
 **Entrada digitada:** `23`
 
 **Saída (trecho):**
-
 ```text
-Geracao: 0    Vivas: 4
+Geracao: 0    Vivas: 4    Pausa: 500ms
 
     0 1 2 3 4
 0 | . . . . .
@@ -620,38 +487,21 @@ Geracao: 0    Vivas: 4
 4 | . . . . .
 ```
 
-O primeiro dígito (`2`) é a linha e o segundo (`3`) é a coluna. A célula
-`(2,3)` passou a ser exibida como `o`, e o total de vivas subiu de 3 para 4.
+Digitar `23` novamente desliga a célula `(2,3)`, retornando para 3 células vivas. Coordenadas fora de `0` a `4` (ex.: `29`) são ignoradas.
 
-### Exemplo 3 - Coordenada inválida
+#### Exemplo 3 — Modo contínuo (`c`) e pausa configurável (`p`)
 
-**Entrada digitada:** `29`
+1. Digitar `p`, informar `300` e pressionar Enter altera a pausa entre gerações para `300ms`.
+2. Digitar `c` inicia a evolução automática contínua exibindo `[Modo continuo] Pressione qualquer tecla para pausar...`.
+3. Pressionar qualquer tecla interrompe a execução contínua e retorna ao menu na geração atual.
 
-**Saída (trecho):**
+#### Exemplo 4 — Encerramento (`q`)
 
+**Entrada digitada:** `q`
+
+**Saída:**
 ```text
-Geracao: 0    Vivas: 3
-
-    0 1 2 3 4
-0 | . . . . .
-1 | . . o . .
-2 | . . o . .
-3 | . . o . .
-4 | . . . . .
-```
-
-Como `9` está fora do intervalo `0` a `4`, a entrada é ignorada e a grade
-permanece inalterada.
-
-### Exemplo 4 - Reinício com `r`
-
-**Entrada digitada:** `r`
-
-**Saída (trecho):**
-
-```text
-Geracao: 0    Vivas: 3
-
+Encerrado na geracao 4 (vivas: 3).
     0 1 2 3 4
 0 | . . . . .
 1 | . . o . .
@@ -662,12 +512,13 @@ Geracao: 0    Vivas: 3
 
 ---
 
-## Estrutura do Projeto
+### Estrutura do Projeto (Parte 2)
 
 ```text
 game-of-life/
-|-- game-of-life.cabal
-`-- src/
-    |-- Life.hs    # núcleo, grade, regras e renderização
-    `-- Main.hs    # loop interativo e leitura de teclas
+├── game-of-life.cabal  # Configuração do pacote e executável Cabal
+├── dist-newstyle/      # Artefatos de compilação gerados pelo Cabal
+└── src/
+    ├── Life.hs         # Núcleo puro: grade, regras de Conway e renderização
+    └── Main.hs         # Interface CLI, execução controlada, modo contínuo e pausa
 ```
