@@ -88,12 +88,7 @@ fn pretty_print_statistics(
         if should_include_elipsis { "[...]" } else { "" },
         statistics.words_count
     );
-    println!(
-        "\n{} Top {} {}",
-        "=".repeat(46),
-        statistics.words_ranking.len(),
-        "=".repeat(46)
-    );
+    println!("\n{} Top {ranking} {}", "=".repeat(46), "=".repeat(46));
 
     print_table_header();
     print_words_rows(ranking, statistics)?;
